@@ -1,0 +1,124 @@
+:root{
+  --brand: #7d149d;
+  --brand-dark:#2C3E7E;
+  --ink:#1f2937;
+  --muted:#6b7280;
+  --bg:#ffffff;
+  --card:#f8fafc;
+  --radius:1rem;
+}
+
+*{box-sizing:border-box}
+
+html{font-size:100%} 
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.6;
+}
+
+.container{
+  max-width: 72rem; 
+  margin-inline:auto;
+  padding: 1.25rem;
+}
+
+.topnav{
+  background: var(--brand);
+  color: white;
+}
+.topnav a{
+  color:#fff;
+  text-decoration:none;
+  padding:0.75rem 1rem;
+  display:inline-block;
+  font-weight:600;
+}
+.topnav a.active{ background: var(--brand-dark); border-radius:0.5rem }
+.topnav a:hover{ text-decoration:underline }
+
+.hero{
+  display: block; 
+}
+
+.hero img{
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 1rem;
+  border-radius: 1rem;
+}
+
+@media (min-width: 768px) {
+  .hero{
+    display: flex;         /* side by side on laptops/desktops */
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .hero img{
+    flex: 0 0 200px;        /* fixed image width */
+    margin-bottom: 0;       /* remove bottom margin when side by side */
+  }
+
+  .hero div{
+    flex: 1;                /* text fills remaining space */
+  }
+}
+
+.hero h1{ margin:0 0 0.5rem 0; font-size:2rem }
+.hero p{ margin:0; color:var(--muted) }
+
+.grid{
+  display:grid;
+  gap:1.25rem;
+}
+/* 3-up on large, 2-up on medium, 1-up on small */
+.grid.projects{
+  grid-template-columns: repeat(1, 1fr);
+}
+@media (min-width:40rem){
+  .grid.projects{ grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width:64rem){
+  .grid.projects{ grid-template-columns: repeat(3, 1fr); }
+}
+
+.card{
+  background:var(--card);
+  border: 1px solid #e5e7eb;
+  border-radius: var(--radius);
+  overflow:hidden;
+}
+.card img{ display:block; width:100%; height:auto }
+.card .body{ padding:1rem }
+.card h3{ margin:0 0 0.5rem 0; font-size:1.25rem }
+.card p{ margin:0.25rem 0 }
+
+footer{
+  margin-top:3rem;
+  padding:1rem 0;
+  border-top:1px solid #e5e7eb;
+  color:var(--muted);
+  font-size:0.9rem;
+}
+
+.resume-section{
+  background:var(--card);
+  border:1px solid #e5e7eb;
+  border-radius:var(--radius);
+  padding:1rem;
+  margin-bottom:1rem;
+}
+
+h2{font-size:1.5rem; margin-top:2rem}
+ul{padding-left:1.25rem}
+
+a[target="_blank"]::after{ content:" ↗"; font-size:0.9em; }
+
+/* Utility */
+.mt-2{ margin-top:0.5rem }
+.mt-4{ margin-top:1rem }
+.text-muted{ color:var(--muted) }
+.align-center{ text-align:center }
